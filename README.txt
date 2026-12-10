@@ -9,6 +9,15 @@ frame by frame, forward and backward. They do NOT autoplay or
 loop. Read Anti-Gravity-Build-Guide-Zaheer-Nargis.md first — it
 is the full build spec, including the "Scroll-scrub video" section.
 
+DEPLOYED 10 Dec 2026: https://weddingcardaamir.vercel.app/
+FIX 1 (10 Dec 2026) is in Anti-Gravity-Fix-1-Scroll-Lag-Scratch-
+Map-Share.md — paste it onto the existing build. It fixes the
+scroll lag (videos must be FULLY buffered into memory before
+their scene), hard cuts between scenes, the Scene Two dead spot,
+replaces the scratch card with a film-slate clapperboard tap-to-
+reveal, removes the Share button and the embedded map (one
+"View on Map" button only).
+
 NAMES: Zaheer with Nargis. Groom: Mohammad Zaheer. Bride: Nargis
 Anjum. Never write "Zaheer & Nargis" or "Nargis with Zaheer" in
 page text. (The welcome-board image itself says "Zaheer & Nargis"

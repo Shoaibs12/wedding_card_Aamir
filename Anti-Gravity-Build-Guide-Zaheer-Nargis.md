@@ -50,8 +50,10 @@ This is the core mechanic of the whole card. Read it carefully — it is differe
 - **Scroll drives the frames.** JavaScript maps the scene's scroll progress (0 to 1) to the video's currentTime (0 to its full duration). Scroll down = the video plays forward, frame by frame. Scroll up = the video rewinds, frame by frame. Scrolling back returns the video to its earlier frames — fully reversible, like everything else on this card.
 - **Smooth it.** On scroll, record the target time; every animation frame (requestAnimationFrame), move the video's currentTime toward the target in small steps (a lerp/easing) so the scrubbing is smooth and not jumpy. If the browser stutters when setting currentTime directly, draw the video frames to a canvas instead — canvas rendering is smoother on phones.
 - **Video setup.** Every video is muted, playsinline, preload="auto". The music is separate — it plays on its own from "Tap to Enter" and is never tied to the scroll.
-- **Preload before the scene.** The first clip (opening hall) must be fully buffered before "Tap to Enter" reveals the opening. Later clips start loading while the guest is in the previous scene and must be fully buffered before their scene is reached — never let the guest scroll into a scene whose video is not ready. If a video is not ready yet, show its poster frame (the matching still photo) with a slow zoom until it is.
-- **Fallback.** If a video fails to load, or the browser cannot scrub smoothly, show the matching still photo with a slow Ken Burns zoom instead. The card must still work perfectly with stills.
+- **Preload before the scene — FULLY buffered, not just preload="auto".** `preload="auto"` alone does NOT work on phones: the browser only buffers a little, so every frame seek stalls or fails and the scene falls back to a still. This was the live bug on 10 Dec 2026. Before a scene can be scrubbed, its video must be FULLY loaded into memory: load each clip with `fetch()` and turn it into a blob URL (`URL.createObjectURL`), or wait until the video's `readyState` is 4 (`HAVE_ENOUGH_DATA`) and the `canplaythrough` event has fired. Do not start scrubbing a scene until its video is fully buffered. The first clip (opening hall) must be fully buffered before "Tap to Enter" reveals the opening. Later clips start loading while the guest is in the previous scene and must be fully buffered before their scene is reached — never let the guest scroll into a scene whose video is not ready. If a video is not ready yet, show its poster frame (the matching still photo) with a slow zoom until it is.
+- **Fallback.** If a video fails to load, or the browser cannot scrub smoothly, show the matching still photo with a slow scroll-linked Ken Burns zoom instead, so the scene still moves with the scroll and is never a dead still. The card must still work perfectly with stills.
+- **Hard cuts between scenes — no crossfade.** No two videos are ever visible at the same time. Each scene ends with a quick fade to black (about 200 ms) at the end of its scroll range, and the next scene cuts in from black. Each scene's text fades out completely before the cut. On desktop (centred column with a blurred side-fill), the side-fill must always show the CURRENT scene only, never the next scene.
+- **Text appears at fixed scroll points.** In each scene, the text arrives at set points in the scroll — for example, in the hero the names fade in at about 20% through the clip and "Scroll down" at about 60% — and fades out again when the guest scrolls back. Fully reversible. The verse in Scene Two must fade in EARLY, at about 15% through the scene, and Scene Two's scroll distance is about 120vh (shorter than the other scenes) so it never sits empty.
 - **One continuous shot, no cuts.** Each clip must be a single continuous movement with no cuts and no sudden changes — because the guest scrubs through every frame, forward and backward. A cut or a jump in the clip will look broken when scrubbed. (This is why the Flow prompts say "one continuous shot" — the clips are made for scrubbing.)
 - **Compressed for phones.** Videos are H.264, 720p vertical, low bitrate, so scrubbing stays smooth on a cheap phone.
 - **Text appears at fixed scroll points.** In each scene, the text arrives at set points in the scroll — for example, in the hero the names fade in at about 20% through the clip and "Scroll down" at about 60% — and fades out again when the guest scrolls back. Fully reversible.
@@ -74,9 +76,11 @@ This is the core mechanic of the whole card. Read it carefully — it is differe
 
 - Clip 5 (golden calligraphy particles) full-screen, dark. The verse appears over it like credits: Arabic وَخَلَقْنَاكُمْ أَزْوَاجًا, then "And We created you in pairs" (Surah An-Naba 78:8), then the blessing. This is the ONLY verse/dua in the whole invitation — do not add any other dua, verse or blessings sheet anywhere.
 
-### Scene 3 — The Date (golden ticket)
+### Scene 3 — The Date (film-slate clapperboard — tap to reveal, NO scratch card)
 
-- A dark maroon card styled like a golden cinema ticket, covered in gold foil. The guest scratches the foil with a finger to reveal: "Tuesday, 2 February 2027 · 25 Sha'ban 1448 · 7:00 PM onwards · Pande Garden, Amrai Lawn, Nagpur". Above the card, the label "Scene Three — Save the Date".
+- A film-slate clapperboard in dark maroon with gold edges and gold text. The top line reads "SCENE THREE" and the board reads "SAVE THE DATE" in large letters, with a small gold line under it: "Tap the clapper to reveal". Above the board, the label "Scene Three — Save the Date".
+- The clapper arm (the striped top bar) is the button. When the guest taps it, the arm snaps down with a quick animation and a soft click, and the board flips/fades into a gold title card that reads: "Tuesday, 2 February 2027" (large), "25 Sha'ban 1448 · 7:00 PM onwards" and "Pande Garden, Amrai Lawn, Nagpur".
+- Tapping the title card again flips it back to the clapperboard. Fully reversible. No canvas, no scratching, no residue — just a tap.
 
 ### Scene 4 — The Event
 
@@ -89,7 +93,7 @@ This is the core mechanic of the whole card. Read it carefully — it is differe
 
 ### Scene 6 — The Venue
 
-- Clip 4 (venue at dusk) full-screen, letterbox bars. Over it: the venue address and a small February 2027 calendar with 2 February highlighted, plus a live embedded Google Map of the venue with a gold-outline **"Get Directions"** button that opens Google Maps navigation to "Pande Garden, Amrai Lawn, Ring Road, Jafar Nagar, Nagpur".
+- Clip 4 (venue at dusk) full-screen, letterbox bars. Over it: the venue address and a small February 2027 calendar with 2 February highlighted, plus ONE gold-outline button labelled "View on Map" that opens Google Maps navigation to "Pande Garden, Amrai Lawn, Ring Road, Jafar Nagar, Nagpur" (`https://www.google.com/maps/dir/?api=1&destination=Pande+Garden,+Amrai+Lawn,+Ring+Road,+Jafar+Nagar,+Nagpur`). NO embedded live map on the page.
 
 ### Scene 7 — The Gallery
 
@@ -105,7 +109,7 @@ This is the core mechanic of the whole card. Read it carefully — it is differe
 
 ### Scene 10 — The Finale
 
-- Clip 6 (golden finale) full-screen, letterbox bars, film grain. Over it: "With love & duas, Zaheer with Nargis", the gold-outline **Share Invitation** button (Feature 6), and a short Shukran line: "May Allah bless this union with endless love, mercy and barakah. Ameen." A faint "Z & N" monogram watermark behind the closing. This is the final gate — the end credits of the film.
+- Clip 6 (golden finale) full-screen, letterbox bars, film grain. Over it: "With love & duas, Zaheer with Nargis" and a short Shukran line: "May Allah bless this union with endless love, mercy and barakah. Ameen." A faint "Z & N" monogram watermark behind the closing. This is the final gate — the end credits of the film. NO Share Invitation button anywhere on the card.
 
 ### Link preview (WhatsApp) — invisible tags only, nothing visible changes
 
@@ -123,15 +127,14 @@ This is the core mechanic of the whole card. Read it carefully — it is differe
 ### Features (build all of them)
 
 1. **Hold-the-moon countdown.** A moon graphic the guest holds (press and hold) — while held, the countdown numbers appear: days, hours, minutes, seconds to Tuesday 2 February 2027, 7:00 PM IST. The digits are split-flap style — each digit flips over when it changes. Releasing hides them again.
-2. **Scratch-to-reveal golden ticket.** The date card is covered in gold foil; the guest scratches with a finger to reveal the date, Hijri date, time and venue.
+2. **Film-slate clapperboard date reveal.** A dark maroon clapperboard with gold text ("SCENE THREE", "SAVE THE DATE", "Tap the clapper to reveal"). Tapping the clapper arm snaps it down and flips the board into a gold title card with the date, Hijri date, time and venue. Tapping again flips it back. No scratching, no canvas, no residue.
 3. **Add to Google Calendar.** The button on the event scene opens the Google Calendar link above.
 4. **Scatter petals — ambient only.** Rose petals fall gently and continuously across the whole page. There is no "Scatter the petals" button on this card (that was the earlier card).
-5. **Share Invitation button.** In the finale, a gold-outline "Share Invitation" button (transparent background, 1px gold border, no dark fill) that opens the phone's native share sheet with the invitation title and text. If the browser has no share sheet, it copies the text instead and shows a toast "Invitation copied".
-6. **Send Message section.** See Scene 9 (with RSVP reply chips).
+5. **Send Message section.** See Scene 9 (with RSVP reply chips).
 7. **Lightbox gallery.** Tapping any gallery photo opens it full-screen on a dark backdrop, with a close button, left/right arrows to move between photos, and a small caption naming the moment. Swiping works on phones.
 8. **Music player.** A small elegant player, bottom-right, appears after "Tap to Enter": a round gold-outline button with an animated equalizer (three bars that dance while the song plays, still when paused), and next to it the song name in small gold letters: "Bismillah — Salim Sulaiman". Tapping toggles pause/play.
 9. **Scroll progress.** A thin gold line at the very top of the screen fills from left to right as the guest scrolls, showing how far through the invitation they are.
-10. **Live venue map.** Embedded Google Map of the venue + "Get Directions" button (see Scene 6).
+9. **"View on Map" button.** One gold-outline button in the venue scene that opens Google Maps navigation to the venue (see Scene 6). No embedded live map on the page.
 
 ### Music rules (hard rules, do not break them)
 
@@ -206,30 +209,35 @@ All 6 clips: 720×1280 H.264, 24fps, no audio, Flow watermark cropped out, no cu
 ## Checklist — verify every line before you finish
 
 - [ ] First screen is black with the gold "Z & N" monogram drawing itself (~1.5 seconds), then the hall video fades in with letterbox bars and film grain, then "Tap to Enter". NO envelope, NO curtains, NO "Tap to Open".
-- [ ] Scroll-scrub works: scrolling down plays each video forward frame by frame, scrolling up rewinds it, the video never plays by itself and never loops. Each clip is one continuous shot with no cuts.
-- [ ] No music plays before "Tap to Enter". The moment it is tapped, the song starts by itself and loops.
+- [ ] Scroll-scrub works on a real phone: scrolling down plays each video forward frame by frame, scrolling up rewinds it, the video never plays by itself and never loops. Each clip is one continuous shot with no cuts. No lag, no stutter, no stills — every video is fully buffered before its scene.
+- [ ] Scene changes are hard cuts from black. No crossfade, no split-slide, no next scene bleeding in early. Side-fill (desktop) shows the current scene only.
+- [ ] No music plays before "Tap to Enter". The moment it is tapped, the song starts by itself and loops. The player shows the play state (not pause) until entry.
 - [ ] Hero: clip 2 (couple, alive) full-screen, names "Zaheer with Nargis" like a film title in gold calligraphy, "Walima Reception" below, "Scroll down". NO dates on this scene.
-- [ ] Verse scene: only ONE verse — "And We created you in pairs" (An-Naba 78:8) over the golden particles video, with the blessing. No other dua anywhere.
-- [ ] Golden ticket scratch card reveals: Tuesday, 2 February 2027 · 25 Sha'ban 1448 · 7:00 PM onwards · Pande Garden, Amrai Lawn, Nagpur.
+- [ ] Verse scene: only ONE verse — "And We created you in pairs" (An-Naba 78:8) over the golden particles video, with the blessing. No other dua anywhere. The verse fades in early (about 15% through the scene), no long empty stretch.
+- [ ] Clapperboard date reveal: tap the clapper, it snaps, the date title card appears (Tuesday, 2 February 2027 · 25 Sha'ban 1448 · 7:00 PM onwards · Pande Garden, Amrai Lawn, Nagpur); tap again, it flips back. No scratch card anywhere.
 - [ ] Event scene: Walima Reception, Tuesday 2 February 2027, 7:00 PM onwards, Pande Garden, Amrai Lawn, Ring Road, Jafar Nagar, Nagpur. Hosts "Mrs. & Mr. Zahoor Mohammad Noor Mohammad". Groom and bride lines with full addresses. Add to Google Calendar button works.
 - [ ] Countdown counts down to Tuesday 2 February 2027, 7:00 PM IST, with split-flap digits that flip when they change.
-- [ ] Venue scene: clip 4 (venue at dusk) full-screen, address, February 2027 calendar with 2 February highlighted, live embedded map and a working "Get Directions" button.
-- [ ] Gallery: clip 3 feature scene, then 6 pictures, 2 per row on phones too, same 3:4 shape, object-fit cover. Tapping any photo opens the full-screen lightbox with arrows and captions. No placeholder anywhere.
+- [ ] Venue scene: clip 4 (venue at dusk) full-screen, address, February 2027 calendar with 2 February highlighted, exactly ONE "View on Map" button that opens Google Maps. NO embedded map anywhere.
+- [ ] Gallery: clip 3 feature scene, then 6 pictures, 2 per row on phones too, same 3:4 shape, object-fit cover. Tapping any photo opens the full-screen lightbox with arrows and captions. No placeholder anywhere. No black strip on the feature image when scrolling up.
 - [ ] Family scene: hosts, "Awaiting to welcome you" with all six names, "We Look Forward to Your Gracious Presence and Blessings.", "With Best Compliments from:" with the six names.
 - [ ] Send Message: "Joyfully Accepts" / "Regretfully Declines" chips fill the message, name + message fields, opens WhatsApp with the text prefilled, toast "Thank you for your duas!". No phone number added.
-- [ ] Finale: clip 6 (golden finale) full-screen, "With love & duas, Zaheer with Nargis", Share Invitation button works (or copies with an "Invitation copied" toast), "Z & N" watermark behind the closing.
+- [ ] Finale: clip 6 (golden finale) full-screen, "With love & duas, Zaheer with Nargis", "Z & N" watermark behind the closing. NO Share Invitation button anywhere on the page.
 - [ ] Link preview: page source contains the og:title, og:description and og:image tags, and `/og-image.jpg` loads. The preview shows NO date — not on the image, not in the description.
 - [ ] Music player toggles pause/play, equalizer dances while playing, song name "Bismillah — Salim Sulaiman" shown.
 - [ ] Thin gold scroll-progress line fills at the top as the guest scrolls.
 - [ ] All scroll animations are fully reversible, including the finale.
 - [ ] No emojis, no dark pill buttons, no text overlapping graphics, no Hindu imagery, no invented details.
-- [ ] TOP 1% CHECK: open it on a real phone, tap to enter, scroll top to bottom and back, tap every button, play the song, open the lightbox, scratch the ticket, hold the moon. Everything works first time, nothing janks, nothing overlaps, nothing clips. It must feel like a film, not like the earlier card.
+- [ ] TOP 1% CHECK: open it on a real phone, tap to enter, scroll top to bottom and back, tap every button, play the song, open the lightbox, tap the clapperboard, hold the moon. Everything works first time, nothing janks, nothing overlaps, nothing clips. It must feel like a film, not like the earlier card.
 
 ## Notes for Ted (not for Anti-Gravity)
 
 - **New design (9 Dec 2026):** the first version of this guide was too similar to the Rahil & Aiman card (envelope, curtains, white marble). This v2 is a complete redesign — a cinematic film ("A Royal Premiere") with Google Flow video backgrounds, letterbox bars, film grain, scenes instead of sections, and a dark maroon-and-gold look. Nothing from the earlier card's opening or theme is reused.
 - **Scroll-scrub (9 Dec 2026, Ted):** the Flow videos are used frame by frame — scrolling drives the video forward and backward, they do NOT autoplay or loop. Each scene is pinned while the guest scrolls through its ~4 seconds. See the "Scroll-scrub video" section in the guide. The clips must be one continuous shot with no cuts, because the guest scrubs through every frame.
 - **Google Flow clips — RECEIVED 9 Dec 2026, all 6 kept, none ditched.** Ted generated all 6 clips from the Flow prompts and sent them via Google Drive. Muse checked every clip frame by frame: all are 9:16, ~3.9 seconds, 24fps, one continuous shot with no cuts, no garbled text, no face warping. The couple clip's faces stay still, the particles clip forms abstract ribbons with no readable text. The clips in this pack are already processed for the card: compressed to 720×1280, audio stripped, and Flow's small watermark star in the bottom-right corner cropped out. Originals (1080×1920 with audio) are kept in the working folder, not in the pack. If a clip ever needs regenerating, the prompts are in `Google-Flow-Asset-Prompts-Zaheer-Nargis.md`.
+- **DEPLOYED 10 Dec 2026:** https://weddingcardaamir.vercel.app/ — built from this guide, live and checked. All content is correct (names, dates, verse, family, gallery, countdown, music).
+- **FIX 1 (10 Dec 2026, Ted):** the live site's scroll-scrub videos lag on a real phone and don't play at all in a desktop browser (scenes fall back to stills) — because `preload="auto"` does not fully load the videos on phones, so every frame seek stalls. Fix: fully buffer each clip into memory (fetch → blob URL, or wait for `readyState` 4 + `canplaythrough`) before its scene, load one scene early, and keep a scroll-linked Ken Burns fallback. Also in Fix 1: hard cuts from black between scenes (no crossfade, no split-slide), Scene Two verse fades in early (no empty stretch), the scratch card is replaced by a film-slate clapperboard tap-to-reveal, the Share Invitation button is removed, the embedded map is removed (one "View on Map" button only), the music player must show play state until entry, and the thin black strip on the gallery image is fixed. See `Anti-Gravity-Fix-1-Scroll-Lag-Scratch-Map-Share.md` — paste it onto the existing build.
+- **Map pin spelling (check with the family):** the Google Maps pin for the venue reads "Pandey Lawn (NEW PANDEY GARDEN…)" while the invitation says "Pande Garden". The invitation keeps Ted's spelling for now — only change it if the family confirms "Pandey".
+- **Vercel project name:** the deployed link is `weddingcardaamir.vercel.app` — "aamir" is not in the couple's names. If that was a typo when the project was created, rename the Vercel project; if it was intentional, ignore this.
 - **Song:** "Bismillah" by Salim Sulaiman, Kailash Kher & Munawar Masoom (Coke Studio @ MTV Season 3). Ted's exact YouTube link is blocked for download, so the same song was taken from the Coke Studio upload. The verse starts at 3:15 exactly as Ted guessed (measured). The file starts at the verse, 390 seconds, loops.
 - **Still missing from the family** (add only when supplied): a dress code, a WhatsApp number for Send Message (guests pick the recipient for now), a message from the couple.
 - **Hosting:** deploy on Vercel (same as the Rahil & Aiman card) and use the real domain in the og:image / og:url tags.
