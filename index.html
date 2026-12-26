@@ -1456,7 +1456,96 @@
     }
 
     /* ============================================================
-       SCENE 9 — SEND A MESSAGE (RSVP REPLY CHIPS + WHATSAPP)
+       KIDS' SPECIAL INVITATION VIDEO (16:9 LANDSCAPE, TAP TO PLAY)
+       ============================================================ */
+    #special-invitation {
+      text-align: center;
+    }
+
+    .kids-subtitle {
+      margin-top: -10px;
+      margin-bottom: 24px;
+    }
+
+    .kids-cinema-box {
+      position: relative;
+      width: 100%;
+      border: 1px solid var(--gold);
+      background: var(--bg-black);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .kids-letterbox {
+      height: 14px;
+      background: var(--bg-black);
+      width: 100%;
+    }
+
+    .kids-letterbox--top {
+      border-bottom: 1px solid rgba(185, 151, 91, 0.25);
+    }
+
+    .kids-letterbox--bottom {
+      border-top: 1px solid rgba(185, 151, 91, 0.25);
+    }
+
+    .kids-video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-black);
+      cursor: pointer;
+    }
+
+    #kids-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .kids-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(18, 4, 7, 0.28) 0%, rgba(18, 4, 7, 0.52) 100%);
+      transition: opacity 0.28s ease;
+    }
+
+    .kids-video-stage.is-playing .kids-play-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .kids-play-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(42, 14, 20, 0.78);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+      transition: transform 0.22s ease, background-color 0.22s ease;
+    }
+
+    .kids-play-btn:hover {
+      transform: scale(1.06);
+      background: rgba(92, 26, 36, 0.9);
+    }
+
+    .kids-play-btn svg {
+      margin-left: 3px;
+    }
+
+    /* ============================================================
+       SEND A MESSAGE (RSVP REPLY CHIPS + WHATSAPP)
        ============================================================ */
     #scene-9 {
       text-align: center;
@@ -1693,8 +1782,8 @@
       </div>
     </section>
 
-    <!-- SCENE 1 — THE COUPLE (CLIP 2: COUPLE ALIVE, NO DATES) -->
-    <section id="scene-1" class="scrub-scene" data-video-scene="1" aria-label="Scene One — The Couple">
+    <!-- THE COUPLE (CLIP 2: COUPLE ALIVE, NO DATES) -->
+    <section id="scene-1" class="scrub-scene" data-video-scene="1" aria-label="The Couple">
       <div class="scrub-sticky">
         <div class="cinema-backdrop" style="background-image: url('video/posters/poster-2-couple-alive.jpg');" aria-hidden="true"></div>
         <div class="cinema-frame">
@@ -1708,7 +1797,7 @@
 
           <div class="cinema-overlay">
             <div class="cue-item" data-cue-min="0.06" data-cue-max="0.86">
-              <p class="label-jost">Scene One · The Couple</p>
+              <p class="label-jost">The Couple</p>
             </div>
 
             <div style="margin-top: auto; width: 100%;">
@@ -1717,7 +1806,7 @@
                 <p class="label-jost scene1-sub">Walima Reception</p>
               </div>
               <div class="cue-item" data-cue-min="0.45" data-cue-max="0.86">
-                <a href="#scene-2" class="scroll-cue" aria-label="Scroll down to Scene Two">
+                <a href="#scene-2" class="scroll-cue" aria-label="Scroll down to Sacred Blessing">
                   <span class="label-jost">Scroll down</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="6 9 12 15 18 9"></polyline>
@@ -1730,8 +1819,8 @@
       </div>
     </section>
 
-    <!-- FIX 3: SCENE 2 — THE VERSE (120vh, EARLY FADE AT 15%, CLIP 5) -->
-    <section id="scene-2" class="scrub-scene" data-video-scene="2" aria-label="Scene Two — The Verse">
+    <!-- THE VERSE (120vh, EARLY FADE AT 15%, CLIP 5) -->
+    <section id="scene-2" class="scrub-scene" data-video-scene="2" aria-label="Sacred Blessing">
       <div class="scrub-sticky">
         <div class="cinema-backdrop" style="background-image: url('video/posters/poster-5-calligraphy-particles.jpg');" aria-hidden="true"></div>
         <div class="cinema-frame">
@@ -1744,7 +1833,7 @@
 
           <div class="cinema-overlay cinema-overlay--center">
             <div class="cue-item" data-cue-min="0.06" data-cue-max="0.88">
-              <p class="label-jost">Scene Two · Sacred Blessing</p>
+              <p class="label-jost">Sacred Blessing</p>
             </div>
             <div class="cue-item" data-cue-min="0.15" data-cue-max="0.88">
               <p class="verse-arabic" dir="rtl" lang="ar">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
@@ -1766,13 +1855,12 @@
       </div>
     </section>
 
-    <!-- FIX 4: SCENE 3 — FILM-SLATE CLAPPERBOARD DATE REVEAL -->
-    <section id="scene-3" class="scene-block" aria-label="Scene Three — Save the Date">
+    <!-- SAVE THE DATE (FILM-SLATE CLAPPERBOARD DATE REVEAL) -->
+    <section id="scene-3" class="scene-block" aria-label="Save the Date">
       <div class="container" style="text-align: center;">
-        <p class="label-jost reveal reveal-d1">Scene Three — Save the Date</p>
-        <h2 class="scene-heading gold-foil reveal reveal-d2">Save the Date</h2>
+        <h2 class="scene-heading gold-foil reveal reveal-d1">Save the Date</h2>
 
-        <div class="slate-stage reveal reveal-d3" id="slate-stage">
+        <div class="slate-stage reveal reveal-d2" id="slate-stage">
           <div class="slate-card-wrap">
             <!-- Front: Film-Slate Clapperboard -->
             <div class="slate-face slate-front">
@@ -1780,7 +1868,7 @@
                 <span class="clapper-rivet" aria-hidden="true"></span>
               </button>
               <div class="slate-body" id="slate-front-body" role="button" tabindex="0" aria-label="Tap the clapper to reveal">
-                <p class="label-jost slate-top-line">SCENE THREE</p>
+                <p class="label-jost slate-top-line">ZAHEER WITH NARGIS</p>
                 <p class="slate-main-title gold-foil">SAVE THE DATE</p>
                 <p class="slate-tap-line">Tap the clapper to reveal</p>
               </div>
@@ -1802,12 +1890,12 @@
 
     <div class="scene-divider" aria-hidden="true"><span class="scene-divider-gem"><svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A227"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg></span></div>
 
-    <!-- SCENE 4 — THE EVENT -->
-    <section id="scene-4" class="scene-block" aria-label="Scene Four — The Event">
+    <!-- THE EVENT -->
+    <section id="scene-4" class="scene-block" aria-label="The Event">
       <div class="container">
         <div class="event-panel reveal">
           <div class="event-panel-inner">
-            <p class="label-jost reveal reveal-d1">Scene Four — The Event</p>
+            <p class="label-jost reveal reveal-d1">The Event</p>
             <p class="hosts-name reveal reveal-d2">Mrs. &amp; Mr. Zahoor Mohammad Noor Mohammad</p>
             <p class="hosts-copy reveal reveal-d3">
               Cordially invite you and your family to grace the auspicious occasion of the Walima Reception of their beloved son.
@@ -1861,10 +1949,10 @@
 
     <div class="scene-divider" aria-hidden="true"><span class="scene-divider-gem"><svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A227"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg></span></div>
 
-    <!-- SCENE 5 — THE COUNTDOWN (HOLD THE MOON SPLIT-FLAP) -->
-    <section id="scene-5" class="scene-block" aria-label="Scene Five — The Countdown">
+    <!-- THE COUNTDOWN (HOLD THE MOON SPLIT-FLAP) -->
+    <section id="scene-5" class="scene-block" aria-label="The Countdown">
       <div class="container">
-        <p class="label-jost reveal reveal-d1">Scene Five — The Countdown</p>
+        <p class="label-jost reveal reveal-d1">The Countdown</p>
         <h2 class="scene-heading gold-foil reveal reveal-d2">Hold the Moon</h2>
 
         <div class="moon-chamber reveal reveal-d3">
@@ -1919,12 +2007,12 @@
       </div>
     </section>
 
-    <!-- SCENE 6 — THE VENUE (CLIP 4 SCRUB + ADDRESS + FEB 2027 CALENDAR + ONE "VIEW ON MAP" BUTTON) -->
-    <section id="scene-6-video" class="scrub-scene" data-video-scene="3" aria-label="Scene Six — Venue at Dusk">
+    <!-- THE VENUE (CLIP 4 SCRUB + ADDRESS + FEB 2027 CALENDAR + ONE "VIEW ON MAP" BUTTON) -->
+    <section id="scene-6-video" class="scrub-scene" data-video-scene="3" aria-label="The Venue">
       <div class="scrub-sticky">
         <div class="cinema-backdrop" style="background-image: url('video/posters/poster-4-venue-dusk.jpg');" aria-hidden="true"></div>
         <div class="cinema-frame">
-          <img class="scrub-poster" src="video/posters/poster-4-venue-dusk.jpg" alt="Royal lawn venue at dusk">
+          <img class="scrub-poster" src="video/posters/poster-4-venue-dusk.jpg" alt="Walima venue at dusk">
           <video class="scrub-video" data-src="video/clip-4-venue-dusk.mp4" poster="video/posters/poster-4-venue-dusk.jpg" muted playsinline preload="auto"></video>
           <div class="cinema-vignette" aria-hidden="true"></div>
           <div class="cut-black-veil" aria-hidden="true"></div>
@@ -1933,7 +2021,7 @@
 
           <div class="cinema-overlay">
             <div class="cue-item" data-cue-min="0.06" data-cue-max="0.86">
-              <p class="label-jost">Scene Six — The Venue</p>
+              <p class="label-jost">The Venue</p>
             </div>
             <div style="margin-top: auto; width: 100%;">
               <div class="cue-item" data-cue-min="0.18" data-cue-max="0.86">
@@ -2021,8 +2109,8 @@
       </div>
     </section>
 
-    <!-- SCENE 7 — THE GALLERY (CLIP 3 RING MOMENT + 6 PHOTOS 2x3 + LIGHTBOX) -->
-    <section id="scene-7-video" class="scrub-scene" data-video-scene="4" aria-label="Scene Seven — The Ring Moment">
+    <!-- THE GALLERY (CLIP 3 RING MOMENT + 6 PHOTOS 2x3 + LIGHTBOX) -->
+    <section id="scene-7-video" class="scrub-scene" data-video-scene="4" aria-label="The Gallery">
       <div class="scrub-sticky">
         <div class="cinema-backdrop" style="background-image: url('video/posters/poster-3-ring-moment.jpg');" aria-hidden="true"></div>
         <div class="cinema-frame">
@@ -2035,7 +2123,7 @@
 
           <div class="cinema-overlay">
             <div class="cue-item" data-cue-min="0.06" data-cue-max="0.86">
-              <p class="label-jost">Scene Seven — The Gallery</p>
+              <p class="label-jost">The Gallery</p>
             </div>
             <div style="margin-top: auto; width: 100%;">
               <div class="cue-item" data-cue-min="0.18" data-cue-max="0.86">
@@ -2055,7 +2143,7 @@
             <img src="photos-couple/ring-ceremony.jpg" alt="Ring ceremony in golden backlight">
           </div>
           <div class="gallery-tile reveal reveal-d2" role="button" tabindex="0" data-index="1" data-caption="Joined Hands" aria-label="View Joined Hands photo">
-            <img src="photos-couple/couple-hands-ring.jpg" alt="Groom holding bride's henna hand with ring">
+            <img src="photos-couple/couple-hands-ring.jpg" alt="Groom holding bride's henna hand with ring" style="object-position: 52% 50%;">
           </div>
           <div class="gallery-tile reveal reveal-d1" role="button" tabindex="0" data-index="2" data-caption="Henna &amp; Bangles" aria-label="View Henna and Bangles photo">
             <img src="photos-couple/couple-hands-henna.jpg" alt="Bride's henna hands with bangles resting on groom's arm">
@@ -2075,11 +2163,11 @@
 
     <div class="scene-divider" aria-hidden="true"><span class="scene-divider-gem"><svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A227"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg></span></div>
 
-    <!-- SCENE 8 — THE FAMILY -->
-    <section id="scene-8" class="scene-block" aria-label="Scene Eight — The Family">
+    <!-- THE FAMILY -->
+    <section id="scene-8" class="scene-block" aria-label="The Family">
       <div class="container">
         <div class="family-panel reveal">
-          <p class="label-jost reveal reveal-d1">Scene Eight — The Family</p>
+          <p class="label-jost reveal reveal-d1">The Family</p>
           <p class="family-hosts reveal reveal-d2">Mrs. &amp; Mr. Zahoor Mohammad Noor Mohammad</p>
 
           <div class="divider-ornament reveal reveal-d2" aria-hidden="true">
@@ -2090,14 +2178,14 @@
 
           <p class="label-jost reveal reveal-d2">Awaiting to welcome you</p>
           <p class="family-names reveal reveal-d3">
-            Saleema Bi, Mohammad Shafi, Zafar Mohammad, Mazhar Mohammad, Nazar Mohammad &amp; Mohammad Khizar
+            Saleema Bi, Mohammad Shafi, Zafar Mohammad, Mazhar Mohammad, Nazar Mohammad, Mohammad Khizar &amp; Sohail Sheikh
           </p>
 
           <p class="family-quote reveal reveal-d3">&ldquo;We Look Forward to Your Gracious Presence and Blessings.&rdquo;</p>
 
           <p class="label-jost reveal reveal-d4">With Best Compliments from:</p>
           <p class="family-names reveal reveal-d4">
-            Saleema Bi, Mohammad Shafi, Zafar Mohammad, Mazhar Mohammad, Nazar Mohammad &amp; Mohammad Khizar
+            Saleema Bi, Mohammad Shafi, Zafar Mohammad, Mazhar Mohammad, Nazar Mohammad &amp; Mohammad Khizar, Mohammad Uzair &amp; Hina Khan, Mohammad Zubair &amp; Zeenat Parveen, Mohammad Umair Kashif, Mohammad Aamir, Mohammad Zaki Muzaffar, Mohammad Zaheen Muzaffar, Ruhi Mehjabeen, Mohammad Shafaat, Mohammad Ashar Adeeb, Mohammad Muddassir, Mohammad Sujat, Mantasha Firdous, Zunaira Kulsum, Mahireen Firdous, Mohammad Zohain
           </p>
         </div>
       </div>
@@ -2105,11 +2193,42 @@
 
     <div class="scene-divider" aria-hidden="true"><span class="scene-divider-gem"><svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A227"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg></span></div>
 
-    <!-- SCENE 9 — SEND A MESSAGE (RSVP REPLY CHIPS + WHATSAPP) -->
-    <section id="scene-9" class="scene-block" aria-label="Scene Nine — Send a Message">
+    <!-- A SPECIAL INVITATION (KIDS' VIDEO — TAP TO PLAY ONLY) -->
+    <section id="special-invitation" class="scene-block" aria-label="A Special Invitation">
+      <div class="container">
+        <h2 class="scene-heading gold-foil reveal reveal-d1">A Special Invitation</h2>
+        <p class="label-jost kids-subtitle reveal reveal-d2">Tap to play</p>
+
+        <div class="kids-cinema-box reveal reveal-d3">
+          <div class="kids-letterbox kids-letterbox--top" aria-hidden="true"></div>
+          <div class="kids-video-stage" id="kids-video-stage">
+            <video
+              id="kids-video"
+              src="video/kids-invitation.mp4"
+              poster="video/posters/poster-kids-invitation.jpg"
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="kids-play-overlay" id="kids-play-overlay">
+              <button class="kids-play-btn" id="kids-play-btn" type="button" aria-label="Play special invitation video">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="kids-letterbox kids-letterbox--bottom" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="scene-divider" aria-hidden="true"><span class="scene-divider-gem"><svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A227"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg></span></div>
+
+    <!-- SEND A MESSAGE (RSVP REPLY CHIPS + WHATSAPP) -->
+    <section id="scene-9" class="scene-block" aria-label="Wishes and Duas">
       <div class="container">
         <div class="msg-card reveal">
-          <p class="label-jost reveal reveal-d1">Scene Nine — Wishes &amp; Duas</p>
+          <p class="label-jost reveal reveal-d1">Wishes &amp; Duas</p>
           <h2 class="scene-heading gold-foil reveal reveal-d2">Send a Message</h2>
           <p class="msg-sub reveal reveal-d2">Leave a dua or a wish for Zaheer with Nargis.</p>
 
@@ -2143,8 +2262,8 @@
       </div>
     </section>
 
-    <!-- FIX 5: SCENE 10 — THE FINALE (CLIP 6 + Z & N WATERMARK + CREDITS, NO SHARE BUTTON) -->
-    <section id="scene-10" class="scrub-scene" data-video-scene="5" aria-label="Scene Ten — The Finale">
+    <!-- THE FINALE (CLIP 6 + Z & N WATERMARK + CREDITS) -->
+    <section id="scene-10" class="scrub-scene" data-video-scene="5" aria-label="The Finale">
       <div class="scrub-sticky">
         <div class="cinema-backdrop" style="background-image: url('video/posters/poster-6-finale-fireworks.jpg');" aria-hidden="true"></div>
         <div class="cinema-frame">
@@ -2164,7 +2283,7 @@
             </svg>
 
             <div class="cue-item" data-cue-min="0.06">
-              <p class="label-jost" style="margin-bottom: 16px;">Scene Ten — The Finale</p>
+              <p class="label-jost" style="margin-bottom: 16px;">The Finale</p>
             </div>
             <div class="cue-item" data-cue-min="0.18">
               <p class="finale-intro">With love &amp; duas,</p>
@@ -2226,6 +2345,7 @@
         'video/posters/poster-4-venue-dusk.jpg',
         'video/posters/poster-5-calligraphy-particles.jpg',
         'video/posters/poster-6-finale-fireworks.jpg',
+        'video/posters/poster-kids-invitation.jpg',
         'photos-couple/ring-ceremony.jpg',
         'photos-couple/couple-hands-ring.jpg',
         'photos-couple/couple-hands-henna.jpg',
@@ -2292,8 +2412,13 @@
         }
         ensureAudioSource();
         if (audio.paused) {
+          if (kidsVideo && !kidsVideo.paused) {
+            resumeBgAfterKids = false;
+            kidsVideo.pause();
+          }
           audio.play().then(syncSpeakerUI).catch(() => {});
         } else {
+          resumeBgAfterKids = false;
           audio.pause();
           syncSpeakerUI();
         }
@@ -2652,6 +2777,50 @@
       });
 
       /* ============================================================
+         KIDS' SPECIAL INVITATION VIDEO (TAP TO PLAY ONLY + MUSIC DUCK)
+         ============================================================ */
+      const kidsVideoStage = document.getElementById('kids-video-stage');
+      const kidsVideo = document.getElementById('kids-video');
+      const kidsPlayBtn = document.getElementById('kids-play-btn');
+      let resumeBgAfterKids = false;
+
+      function toggleKidsVideo() {
+        if (kidsVideo.paused || kidsVideo.ended) {
+          if (hasEntered && !audio.paused) {
+            resumeBgAfterKids = true;
+            audio.pause();
+            syncSpeakerUI();
+          }
+          kidsVideo.muted = false;
+          kidsVideo.play().then(() => {
+            kidsVideoStage.classList.add('is-playing');
+          }).catch(() => {});
+        } else {
+          kidsVideo.pause();
+        }
+      }
+
+      function onKidsStopped() {
+        kidsVideoStage.classList.remove('is-playing');
+        if (resumeBgAfterKids && hasEntered) {
+          resumeBgAfterKids = false;
+          ensureAudioSource();
+          audio.play().then(syncSpeakerUI).catch(syncSpeakerUI);
+        }
+      }
+
+      kidsVideo.addEventListener('pause', onKidsStopped);
+      kidsVideo.addEventListener('ended', () => {
+        kidsVideo.currentTime = 0;
+        onKidsStopped();
+      });
+      kidsPlayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleKidsVideo();
+      });
+      kidsVideoStage.addEventListener('click', toggleKidsVideo);
+
+      /* ============================================================
          SEND MESSAGE WITH RSVP CHIPS -> WHATSAPP
          ============================================================ */
       const msgForm = document.getElementById('msg-form');
@@ -2773,6 +2942,14 @@
             el.classList.remove('is-visible');
           }
         });
+
+        // Pause kids' invitation video if guest scrolls away while playing
+        if (kidsVideo && !kidsVideo.paused) {
+          const kr = kidsVideoStage.getBoundingClientRect();
+          if (kr.bottom < vh * 0.15 || kr.top > vh * 0.85) {
+            kidsVideo.pause();
+          }
+        }
       }
 
       // Smooth 60fps requestAnimationFrame lerp loop (only scrubs current active, ready scene)

@@ -127,3 +127,21 @@ I will then: compress the clips for phones, set them up for scroll-scrubbing (sc
 | 4 — Venue at Dusk | Text to Video | none |
 | 5 — Calligraphy Particles | Text to Video | none |
 | 6 — Golden Finale | Text to Video | none |
+
+---
+
+## Clip 7 — Venue, Muslim Wedding Concept (replaces Clip 4, added 26 Dec 2026)
+
+Ted's feedback on the live card: the Clip 4 venue visual (royal lawn with a maroon canopy) reads as a Hindu ceremony setup. The venue visual must be a Muslim wedding concept instead. Generate this replacement clip the same way as the others, then send it to Muse to process (720×1280, audio stripped, watermark cropped) as `video/clip-4-venue-muslim.mp4`.
+
+- **Mode:** Text to Video (no image to upload)
+- **Assets to add:** nothing. Pure text prompt.
+- **Settings:** Veo 3 Quality, 9:16, 8 seconds
+- **Used for:** the venue scene, replacing clip 4. Same pinned scroll-scrub, same address/calendar/"View on Map" button — only the visual changes.
+
+**Prompt (paste exactly):**
+```
+Cinematic slow camera glide forward through a royal Muslim wedding reception at dusk in India. Deep maroon and gold drapes hanging from ornate Islamic pointed arches, glowing fanoos lanterns, a crescent moon in the deep maroon evening sky, geometric Islamic pattern screens in gold, white jasmine and red roses, elegant white and gold chairs, warm golden light, soft haze. No mandap canopy, no marigold garlands, no people, no text, no letters. Photorealistic, cinematic, warm golden lighting, deep maroon and gold colour palette, subtle film grain, slow graceful motion, 24fps film look. One continuous shot, no cuts.
+```
+
+**If it looks wrong:** the architecture must read Islamic (pointed arches, lanterns, crescent), with no mandap-style canopy and no marigold. The hall/lawn must be empty (no people). If people or text appear, regenerate with the same prompt — do not add new words.
