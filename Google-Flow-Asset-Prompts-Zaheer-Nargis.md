@@ -145,3 +145,15 @@ Cinematic slow camera glide forward through a royal Muslim wedding reception at 
 ```
 
 **If it looks wrong:** the architecture must read Islamic (pointed arches, lanterns, crescent), with no mandap-style canopy and no marigold. The hall/lawn must be empty (no people). If people or text appear, regenerate with the same prompt — do not add new words.
+
+### Clip 7 update (26 Dec 2026): generate from the anchor image
+
+Muse hit its weekly video-generation limit, so Ted generates this clip in Flow himself (his choice, 26 Dec). Muse made the exact starting frame: `venue-muslim-still.jpg` (1152×2048, Islamic arches, fanoos lanterns, crescent moon, maroon/gold, no people, no text) — saved in the goal files, poster version at `video/posters/poster-4-venue-muslim.jpg`.
+
+- **Mode:** Frames to Video — upload `venue-muslim-still.jpg` as the FIRST frame
+- **Settings:** Veo 3 Quality, 9:16, 8 seconds
+- **Prompt (paste exactly):**
+```
+Animate this exact scene with a slow, smooth camera glide forward down the red-carpet aisle toward the stage. Keep the architecture, arches, drapes, lanterns, chairs and crescent moon exactly the same. Fanoos lanterns sway very gently, candlelight flickers softly, maroon and gold drapes move slightly in a breeze. No people appear, no text, no letters. Photorealistic, cinematic, warm golden light, deep maroon and gold palette, subtle film grain, perfectly smooth continuous motion, one continuous shot, no cuts.
+```
+- Ted sends the clip to Muse, who processes it (720×1280, audio stripped, watermark cropped) as `video/clip-4-venue-muslim.mp4` for the Fix 3 venue swap.

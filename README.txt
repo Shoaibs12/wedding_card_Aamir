@@ -15,22 +15,20 @@ The Gallery, The Family, A Special Invitation, Wishes & Duas,
 The Finale.
 
 DEPLOYED 10 Dec 2026: https://weddingcardaamir.vercel.app/
-FIX 1 (10 Dec 2026) is in Anti-Gravity-Fix-1-Scroll-Lag-Scratch-
-Map-Share.md — applied and redeployed. It fixes the scroll lag
-(videos must be FULLY buffered into memory before their scene),
-hard cuts between scenes, the Scene Two dead spot, replaces the
-scratch card with a film-slate clapperboard tap-to-reveal,
-removes the Share button and the embedded map (one
-"View on Map" button only).
-FIX 2 (26 Dec 2026) is in Anti-Gravity-Fix-2-Venue-Kids-Names-
-Labels-Ring.md — paste it onto the existing build. It changes
-the venue visual to a Muslim wedding concept (new Flow clip,
-see Clip 7 in the Flow prompts file; Ted generates it, Muse
-processes it as video/clip-4-venue-muslim.mp4), adds the kids'
-invitation video (tap to play only, in this pack), adds the
-blessing names (Awaiting gains "& Sohail Sheikh" after Khizar;
-With Best Compliments gains 15 add-on names), removes all
-"Scene" labels, and uses the corrected upright hands photo.
+FIX 1 (10 Dec 2026) — applied and redeployed. Scroll lag fix
+(videos FULLY buffered into memory before their scene), hard
+cuts, clapperboard date reveal, no Share button, no embedded
+map (one "View on Map" button only).
+FIX 2 (26 Dec 2026) — applied and redeployed. Kids' invitation
+video section (tap to play only), blessing names (Awaiting
+gains "& Sohail Sheikh" after Khizar; With Best Compliments
+gains 15 add-on names), all "Scene" labels removed, hands
+photo corrected upright.
+FIX 3 (26 Dec 2026) is in Anti-Gravity-Fix-3-Venue-Clip-Kids-
+Video.md — paste it onto the existing build. It swaps the
+venue visual to the Muslim hall clip (clip-4-venue-muslim.mp4,
+in this pack) and makes the kids' video start fast on phones
+(lighter 5.0 MB file in this pack, preload, loading state).
 
 NAMES: Zaheer with Nargis. Groom: Mohammad Zaheer. Bride: Nargis
 Anjum. Never write "Zaheer & Nargis" or "Nargis with Zaheer" in
@@ -42,28 +40,31 @@ EVENT: Walima Reception, Tuesday 2 February 2027 (25 Sha'ban 1448),
 Nagpur. Hosts: Mrs. & Mr. Zahoor Mohammad Noor Mohammad.
 
 Folders:
-- video/ — the 6 Google Flow clips, already processed for the
-  card: 720x1280 H.264, ~3.9 s each, 24fps, audio stripped,
-  Flow watermark cropped out, no cuts. clip-1 opening hall,
-  clip-2 couple alive, clip-3 ring moment, clip-4 venue dusk
-  (TO BE REPLACED by the Muslim-concept clip in Fix 2),
-  clip-5 calligraphy particles, clip-6 finale fireworks.
+- video/ — the Google Flow clips, processed for the card:
+  720x1280 H.264, ~4 s each, 24fps, audio stripped, Flow
+  watermark cropped out, no cuts. clip-1 opening hall, clip-2
+  couple alive, clip-3 ring moment, clip-4-venue-dusk (OLD lawn
+  clip — replaced by clip-4-venue-muslim, the Muslim hall with
+  arches, fanoos lanterns and glowing crescent), clip-5
+  calligraphy particles, clip-6 finale fireworks.
   video/kids-invitation.mp4 is the kids' invitation video
-  (37 s, landscape 16:9, 720p, WITH sound, tap to play only).
-  video/posters/ has a still frame from each clip plus the
-  kids' video poster.
+  (37 s, landscape 16:9, 720p, 5.0 MB, WITH sound, tap to
+  play only). video/posters/ has a still frame from each clip
+  plus the kids' video poster.
+- venue-muslim-still.jpg — the Muslim venue still Muse made
+  (anchor image; the clip Ted generated in Flow is the one
+  used on the card).
 - music/ — ONE song. walima-song.mp3, "Bismillah" by Salim
   Sulaiman, Kailash Kher & Munawar Masoom (Coke Studio @ MTV
-  Season 3), 390 s. It starts at the verse (the intro before 3:15
-  is already cut). Starts on "Tap to Enter", loops. Pauses while
+  Season 3), 390 s. Starts at the verse (intro before 3:15
+  already cut). Starts on "Tap to Enter", loops. Pauses while
   the kids' video plays, resumes after.
 - photos-couple/ — 6 pictures. 3 REAL photos (ring ceremony,
   hands with ring, hands with henna) + 3 illustrations (couple
-  standing, couple seated with the verse, welcome board). See the
-  guide's Assets table for where each one goes. The hands photo
-  couple-hands-ring.jpg is landscape (1676x939), corrected
-  upright 26 Dec 2026 — grid crops to the joined hands, lightbox
-  shows it full.
+  standing, couple seated with the verse, welcome board). The
+  hands photo couple-hands-ring.jpg is landscape (1676x939),
+  corrected upright 26 Dec 2026 — grid crops to the joined
+  hands, lightbox shows it full.
 - og-image.jpg — the link-preview image (1200x630). Goes in the
   website root, next to index.html. Zaheer with Nargis in gold on
   deep maroon, venue, NO date. Not shown anywhere on the page.

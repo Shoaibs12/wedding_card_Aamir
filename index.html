@@ -1496,6 +1496,7 @@
       aspect-ratio: 16 / 9;
       background: var(--bg-black);
       cursor: pointer;
+      z-index: 2;
     }
 
     #kids-video {
@@ -1509,10 +1510,12 @@
       position: absolute;
       inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle, rgba(18, 4, 7, 0.28) 0%, rgba(18, 4, 7, 0.52) 100%);
-      transition: opacity 0.28s ease;
+      gap: 10px;
+      background: radial-gradient(circle, rgba(18, 4, 7, 0.28) 0%, rgba(18, 4, 7, 0.56) 100%);
+      transition: opacity 0.25s ease;
     }
 
     .kids-video-stage.is-playing .kids-play-overlay {
@@ -1525,7 +1528,7 @@
       height: 68px;
       border-radius: 50%;
       border: 1px solid var(--gold);
-      background: rgba(42, 14, 20, 0.78);
+      background: rgba(42, 14, 20, 0.8);
       color: var(--gold);
       display: flex;
       align-items: center;
@@ -1537,11 +1540,48 @@
 
     .kids-play-btn:hover {
       transform: scale(1.06);
-      background: rgba(92, 26, 36, 0.9);
+      background: rgba(92, 26, 36, 0.92);
     }
 
     .kids-play-btn svg {
       margin-left: 3px;
+    }
+
+    .kids-spinner {
+      display: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(201, 162, 39, 0.28);
+      border-top-color: var(--gold-shine);
+      animation: kidsSpin 0.8s linear infinite;
+    }
+
+    .kids-loading-label {
+      display: none;
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-shine);
+    }
+
+    .kids-video-stage.is-loading .kids-play-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .kids-video-stage.is-loading .kids-play-btn svg {
+      display: none;
+    }
+
+    .kids-video-stage.is-loading .kids-spinner,
+    .kids-video-stage.is-loading .kids-loading-label {
+      display: block;
+    }
+
+    @keyframes kidsSpin {
+      to { transform: rotate(360deg); }
     }
 
     /* ============================================================
@@ -2007,13 +2047,13 @@
       </div>
     </section>
 
-    <!-- THE VENUE (CLIP 4 SCRUB + ADDRESS + FEB 2027 CALENDAR + ONE "VIEW ON MAP" BUTTON) -->
+    <!-- THE VENUE (CLIP 4 MUSLIM HALL SCRUB + ADDRESS + FEB 2027 CALENDAR + ONE "VIEW ON MAP" BUTTON) -->
     <section id="scene-6-video" class="scrub-scene" data-video-scene="3" aria-label="The Venue">
       <div class="scrub-sticky">
-        <div class="cinema-backdrop" style="background-image: url('video/posters/poster-4-venue-dusk.jpg');" aria-hidden="true"></div>
+        <div class="cinema-backdrop" style="background-image: url('video/posters/poster-4-venue-muslim.jpg');" aria-hidden="true"></div>
         <div class="cinema-frame">
-          <img class="scrub-poster" src="video/posters/poster-4-venue-dusk.jpg" alt="Walima venue at dusk">
-          <video class="scrub-video" data-src="video/clip-4-venue-dusk.mp4" poster="video/posters/poster-4-venue-dusk.jpg" muted playsinline preload="auto"></video>
+          <img class="scrub-poster" src="video/posters/poster-4-venue-muslim.jpg" alt="Royal Muslim wedding reception hall at dusk">
+          <video class="scrub-video" data-src="video/clip-4-venue-muslim.mp4" poster="video/posters/poster-4-venue-muslim.jpg" muted playsinline preload="auto"></video>
           <div class="cinema-vignette" aria-hidden="true"></div>
           <div class="cut-black-veil" aria-hidden="true"></div>
           <div class="letterbox-bar letterbox-bar--top" aria-hidden="true"></div>
@@ -2201,20 +2241,22 @@
 
         <div class="kids-cinema-box reveal reveal-d3">
           <div class="kids-letterbox kids-letterbox--top" aria-hidden="true"></div>
-          <div class="kids-video-stage" id="kids-video-stage">
+          <div class="kids-video-stage" id="kids-video-stage" role="button" tabindex="0" aria-label="Play or pause special invitation video">
             <video
               id="kids-video"
               src="video/kids-invitation.mp4"
               poster="video/posters/poster-kids-invitation.jpg"
               playsinline
-              preload="metadata"
+              preload="auto"
             ></video>
             <div class="kids-play-overlay" id="kids-play-overlay">
               <button class="kids-play-btn" id="kids-play-btn" type="button" aria-label="Play special invitation video">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <polygon points="6 4 20 12 6 20 6 4"></polygon>
                 </svg>
+                <span class="kids-spinner" aria-hidden="true"></span>
               </button>
+              <span class="kids-loading-label" aria-live="polite">Loading...</span>
             </div>
           </div>
           <div class="kids-letterbox kids-letterbox--bottom" aria-hidden="true"></div>
@@ -2342,7 +2384,7 @@
         'video/posters/poster-1-opening-hall.jpg',
         'video/posters/poster-2-couple-alive.jpg',
         'video/posters/poster-3-ring-moment.jpg',
-        'video/posters/poster-4-venue-dusk.jpg',
+        'video/posters/poster-4-venue-muslim.jpg',
         'video/posters/poster-5-calligraphy-particles.jpg',
         'video/posters/poster-6-finale-fireworks.jpg',
         'video/posters/poster-kids-invitation.jpg',
@@ -2535,9 +2577,12 @@
           ensureAudioSource();
           audio.play().then(syncSpeakerUI).catch(syncSpeakerUI);
 
-          // Preload Clip 2 & Clip 3 right away
-          loadVideoForScene(scenes[1]);
-          loadVideoForScene(scenes[2]);
+          // Preload remaining clips sequentially in background so even fast jumps work
+          (async () => {
+            for (let i = 1; i < scenes.length; i++) {
+              await loadVideoForScene(scenes[i]);
+            }
+          })();
         }
 
         const scene1Top = document.getElementById('scene-1').offsetTop;
@@ -2777,37 +2822,66 @@
       });
 
       /* ============================================================
-         KIDS' SPECIAL INVITATION VIDEO (TAP TO PLAY ONLY + MUSIC DUCK)
+         KIDS' SPECIAL INVITATION VIDEO (TAP TO PLAY ONLY + LOADING + MUSIC DUCK)
          ============================================================ */
       const kidsVideoStage = document.getElementById('kids-video-stage');
       const kidsVideo = document.getElementById('kids-video');
       const kidsPlayBtn = document.getElementById('kids-play-btn');
       let resumeBgAfterKids = false;
+      let kidsWantedPlay = false;
 
       function toggleKidsVideo() {
         if (kidsVideo.paused || kidsVideo.ended) {
+          kidsWantedPlay = true;
+          // Show immediate loading indicator until first frame plays
+          kidsVideoStage.classList.remove('is-playing');
+          kidsVideoStage.classList.add('is-loading');
+
           if (hasEntered && !audio.paused) {
             resumeBgAfterKids = true;
             audio.pause();
             syncSpeakerUI();
           }
+
           kidsVideo.muted = false;
           kidsVideo.play().then(() => {
-            kidsVideoStage.classList.add('is-playing');
-          }).catch(() => {});
+            if (kidsVideo.readyState >= 3 && !kidsVideo.paused) {
+              kidsVideoStage.classList.remove('is-loading');
+              kidsVideoStage.classList.add('is-playing');
+            }
+          }).catch(() => {
+            kidsWantedPlay = false;
+            kidsVideoStage.classList.remove('is-loading');
+            onKidsStopped();
+          });
         } else {
+          kidsWantedPlay = false;
           kidsVideo.pause();
         }
       }
 
       function onKidsStopped() {
-        kidsVideoStage.classList.remove('is-playing');
+        kidsWantedPlay = false;
+        kidsVideoStage.classList.remove('is-playing', 'is-loading');
         if (resumeBgAfterKids && hasEntered) {
           resumeBgAfterKids = false;
           ensureAudioSource();
           audio.play().then(syncSpeakerUI).catch(syncSpeakerUI);
         }
       }
+
+      kidsVideo.addEventListener('playing', () => {
+        if (!kidsWantedPlay) return;
+        kidsVideoStage.classList.remove('is-loading');
+        kidsVideoStage.classList.add('is-playing');
+      });
+
+      kidsVideo.addEventListener('waiting', () => {
+        if (kidsWantedPlay && !kidsVideo.paused) {
+          kidsVideoStage.classList.remove('is-playing');
+          kidsVideoStage.classList.add('is-loading');
+        }
+      });
 
       kidsVideo.addEventListener('pause', onKidsStopped);
       kidsVideo.addEventListener('ended', () => {
@@ -2819,6 +2893,12 @@
         toggleKidsVideo();
       });
       kidsVideoStage.addEventListener('click', toggleKidsVideo);
+      kidsVideoStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleKidsVideo();
+        }
+      });
 
       /* ============================================================
          SEND MESSAGE WITH RSVP CHIPS -> WHATSAPP
@@ -2890,7 +2970,8 @@
         if (chosenIdx === -1) chosenIdx = 0;
         activeSceneIdx = chosenIdx;
 
-        // Load next scene's video one scene earlier
+        // Ensure current scene AND next scene's video are loaded (handles fast scroll jumps too)
+        loadVideoForScene(scenes[activeSceneIdx]);
         if (activeSceneIdx + 1 < scenes.length) {
           loadVideoForScene(scenes[activeSceneIdx + 1]);
         }
