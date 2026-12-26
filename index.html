@@ -1585,92 +1585,7 @@
     }
 
     /* ============================================================
-       SEND A MESSAGE (RSVP REPLY CHIPS + WHATSAPP)
-       ============================================================ */
-    #scene-9 {
-      text-align: center;
-    }
-
-    .msg-card {
-      max-width: 500px;
-      margin: 0 auto;
-      background: var(--maroon-panel);
-      border: 1px solid var(--soft-gold);
-      padding: 36px 22px;
-    }
-
-    @media (min-width: 600px) {
-      .msg-card { padding: 42px 36px; }
-    }
-
-    .msg-sub {
-      font-size: 17px;
-      color: rgba(245, 230, 224, 0.86);
-      margin-bottom: 18px;
-    }
-
-    .rsvp-chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .rsvp-chip {
-      background: transparent;
-      border: 1px solid var(--soft-gold);
-      border-radius: 2px;
-      padding: 8px 14px;
-      font-family: var(--font-label);
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      cursor: pointer;
-      transition: background-color 0.25s ease;
-    }
-
-    .rsvp-chip:hover,
-    .rsvp-chip.is-selected {
-      background-color: rgba(201, 162, 39, 0.22);
-    }
-
-    .msg-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      text-align: left;
-    }
-
-    .msg-field {
-      width: 100%;
-      background: rgba(24, 7, 11, 0.72);
-      border: 1px solid rgba(185, 151, 91, 0.55);
-      border-radius: 2px;
-      padding: 12px 14px;
-      font-size: 17px;
-      color: var(--cream);
-      transition: border-color 0.25s ease;
-    }
-
-    .msg-field::placeholder {
-      color: rgba(245, 230, 224, 0.45);
-    }
-
-    .msg-field:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .msg-submit-wrap {
-      text-align: center;
-      margin-top: 6px;
-    }
-
-    /* ============================================================
-       FIX 5: SCENE 10 — THE FINALE (NO SHARE BUTTON)
+       THE FINALE
        ============================================================ */
     .closing-watermark {
       position: absolute;
@@ -2260,46 +2175,6 @@
             </div>
           </div>
           <div class="kids-letterbox kids-letterbox--bottom" aria-hidden="true"></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="scene-divider" aria-hidden="true"><span class="scene-divider-gem"><svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A227"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg></span></div>
-
-    <!-- SEND A MESSAGE (RSVP REPLY CHIPS + WHATSAPP) -->
-    <section id="scene-9" class="scene-block" aria-label="Wishes and Duas">
-      <div class="container">
-        <div class="msg-card reveal">
-          <p class="label-jost reveal reveal-d1">Wishes &amp; Duas</p>
-          <h2 class="scene-heading gold-foil reveal reveal-d2">Send a Message</h2>
-          <p class="msg-sub reveal reveal-d2">Leave a dua or a wish for Zaheer with Nargis.</p>
-
-          <div class="rsvp-chips reveal reveal-d3" role="group" aria-label="Quick RSVP reply">
-            <button type="button" class="rsvp-chip" data-reply="Joyfully Accepts">Joyfully Accepts</button>
-            <button type="button" class="rsvp-chip" data-reply="Regretfully Declines">Regretfully Declines</button>
-          </div>
-
-          <form class="msg-form reveal reveal-d4" id="msg-form">
-            <input
-              id="guest-name"
-              class="msg-field"
-              type="text"
-              placeholder="Your name"
-              aria-label="Your name"
-              required
-            >
-            <textarea
-              id="guest-message"
-              class="msg-field"
-              rows="3"
-              placeholder="Your message"
-              aria-label="Your message"
-              required
-            ></textarea>
-            <div class="msg-submit-wrap">
-              <button type="submit" class="btn-gold">Send via WhatsApp</button>
-            </div>
-          </form>
         </div>
       </div>
     </section>
@@ -2901,39 +2776,7 @@
       });
 
       /* ============================================================
-         SEND MESSAGE WITH RSVP CHIPS -> WHATSAPP
-         ============================================================ */
-      const msgForm = document.getElementById('msg-form');
-      const guestNameInput = document.getElementById('guest-name');
-      const guestMsgInput = document.getElementById('guest-message');
-      const rsvpChips = document.querySelectorAll('.rsvp-chip');
-
-      rsvpChips.forEach((chip) => {
-        chip.addEventListener('click', () => {
-          rsvpChips.forEach((c) => c.classList.remove('is-selected'));
-          chip.classList.add('is-selected');
-          guestMsgInput.value = chip.dataset.reply || chip.textContent;
-          guestMsgInput.focus();
-        });
-      });
-
-      msgForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = guestNameInput.value.trim();
-        const msg = guestMsgInput.value.trim();
-        if (!name || !msg) {
-          showToast('Please enter your name and message');
-          return;
-        }
-        const text = `Assalamu Alaikum! ${name} sends duas and best wishes for Zaheer with Nargis: ${msg}`;
-        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-        showToast('Thank you for your duas!');
-        msgForm.reset();
-        rsvpChips.forEach((c) => c.classList.remove('is-selected'));
-      });
-
-      /* ============================================================
-         FIX 1, 2, 3: HARD-CUT SCROLL ENGINE + BLOB SCRUBBING
+         HARD-CUT SCROLL ENGINE + BLOB SCRUBBING
          ============================================================ */
       const scrollProgressEl = document.getElementById('scroll-progress');
       const revealEls = document.querySelectorAll('.reveal');
